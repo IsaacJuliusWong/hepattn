@@ -14,31 +14,31 @@
 #SBATCH --nodes=1
 
 # request 1 cpu core
-#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
 
 # request memory for job
-#SBATCH --mem=2G
+#SBATCH --mem=8G
 
 # maximum runtime for job
-#SBATCH --time=00:20:00
+#SBATCH --time=00:30:00
 
 # email notis
-#SBATCH --mail-user=zcapnai@ucl.ac.uk
+#SBATCH --mail-user=zcapwon@ucl.ac.uk
 #SBATCH --mail-type=END,FAIL
 
 # output files go to slurm_logs folder
-#SBATCH --output=/home/xzcapnai/hepattn/hepattn/slurm_logs/pytest_nodata_%j.out
-#SBATCH --error=/home/xzcapnai/hepattn/hepattn/slurm_logs/pytest_nodata_%j.err
+#SBATCH --output=/home/xzcapwon/hepattn/slurm_logs/pytest_nodata_%j.out
+#SBATCH --error=/home/xzcapwon/hepattn/slurm_logs/pytest_nodata_%j.err
 
 ###############
 # JOB EXECUTION
 ###############
 
 # create log folder if it doesnt alr exist
-mkdir -p /home/xzcapnai/hepattn/hepattn/slurm_logs
+mkdir -p /home/xzcapwon/hepattn/slurm_logs
 
 # move to project directory
-cd /home/xzcapnai/hepattn/hepattn
+cd /home/xzcapwon/hepattn
 
 # echo debug info
 echo "=== Starting pytest (not gpu and not requiresdata) ==="
@@ -47,7 +47,7 @@ echo "Time: $(date)"
 echo "Current directory: $(pwd)"
 
 # run pytest inside Apptainer container w/ pixi environment
-srun apptainer exec --bind /home/xzcapnai/hepattn/hepattn \
+srun apptainer exec --bind /home/xzcapwon/hepattn \
 	pixi.sif pixi run pytest -m "not gpu and not requiresdata"
 
 # Finished
